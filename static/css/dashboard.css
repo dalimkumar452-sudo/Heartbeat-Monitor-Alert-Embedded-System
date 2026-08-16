@@ -1,0 +1,157 @@
+:root {
+    --bg-color: #0b0f19;
+    --card-bg: linear-gradient(145deg, #111827, #0f1524);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent-blue: #00f2fe;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-warning: #f59e0b;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: radial-gradient(circle at top, rgba(0, 242, 254, 0.05) 0%, transparent 40%);
+}
+
+.app-container {
+    padding: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Navbar */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0;
+    background: -webkit-linear-gradient(#fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+
+.pulse-icon {
+    color: var(--accent-red);
+    font-size: 1.8rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* System Status */
+.system-status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 8px 16px;
+    border-radius: 50px;
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-green);
+    border-radius: 50%;
+    animation: blink 1s infinite alternate;
+}
+
+.badge-normal { color: var(--accent-green); font-weight: 600; letter-spacing: 1px; font-size: 0.9rem;}
+.badge-alert { color: var(--accent-red); font-weight: 600; letter-spacing: 1px; font-size: 0.9rem;}
+
+/* Grid & Cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.neon-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.neon-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(0, 242, 254, 0.1);
+    border-color: rgba(0, 242, 254, 0.3);
+}
+
+.card-header {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.font-mono {
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.metric-value {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.chart-card {
+    grid-column: 1 / -1;
+}
+
+.chart-wrapper {
+    height: 350px;
+    width: 100%;
+}
+
+/* Alerts and Colors */
+.status-normal { color: var(--accent-green); font-size: 2rem;}
+.status-danger { color: var(--accent-red); font-size: 2rem; animation: text-glow 1s infinite alternate;}
+.status-warning { color: var(--accent-warning); font-size: 2rem;}
+
+.danger-glow {
+    border-color: var(--accent-red) !important;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.2) !important;
+    animation: border-pulse 1s infinite alternate;
+}
+
+/* Animations */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.3); }
+    60% { transform: scale(1); }
+}
+@keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes text-glow { from { text-shadow: 0 0 10px rgba(239, 68, 68, 0.5); } to { text-shadow: 0 0 30px rgba(239, 68, 68, 1); } }
+@keyframes border-pulse { from { box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); } to { box-shadow: 0 0 40px rgba(239, 68, 68, 0.6); } }

@@ -1,0 +1,6 @@
+{
+  "BPM_HIGH_THRESHOLD": 100,
+  "BPM_LOW_THRESHOLD": 60,
+  "REFRESH_RATE_SEC": 1,
+  "LOG_FILE_PATH": "logs/system_events.log"
+}

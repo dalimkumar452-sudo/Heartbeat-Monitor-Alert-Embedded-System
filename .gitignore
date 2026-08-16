@@ -1,0 +1,26 @@
+# Python Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python Cache & Compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE / Editor Folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific logs & data
+logs/
+data/*.csv
+data/*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db

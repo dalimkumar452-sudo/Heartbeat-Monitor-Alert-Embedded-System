@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ProPulse | Enterprise Health Telemetry</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-nav">
+            <div class="brand">
+                <i class="fa-solid fa-wave-square pulse-icon"></i>
+                <h1>ProPulse Analytics</h1>
+            </div>
+            <div class="system-status-indicator">
+                <span id="sys-pulse" class="live-dot"></span>
+                <span id="sys-status" class="badge-normal">SYSTEM ONLINE</span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- BPM Card -->
+            <div class="metric-card neon-box" id="card-bpm">
+                <div class="card-header">
+                    <i class="fa-solid fa-heart-pulse"></i> Heart Rate (BPM)
+                </div>
+                <div id="metric-bpm" class="metric-value font-mono">--</div>
+            </div>
+
+            <!-- SpO2 Card -->
+            <div class="metric-card neon-box">
+                <div class="card-header">
+                    <i class="fa-solid fa-lungs"></i> Oxygen (SpO2 %)
+                </div>
+                <div id="metric-spo2" class="metric-value font-mono" style="color: #00f2fe;">--</div>
+            </div>
+
+            <!-- Status Card -->
+            <div class="metric-card neon-box" id="card-status">
+                <div class="card-header">
+                    <i class="fa-solid fa-shield-halved"></i> Clinical Status
+                </div>
+                <div id="metric-status" class="metric-value status-normal">CALIBRATING...</div>
+            </div>
+
+            <!-- Chart Area -->
+            <div class="chart-card neon-box">
+                <div class="card-header">
+                    <i class="fa-solid fa-chart-line"></i> Live Electrocardiogram (ECG) Stream
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="telemetryChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/real_time_chart.js') }}"></script>
+</body>
+</html>
